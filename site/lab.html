@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab notebook | Superbug Race</title>
+  <meta name="description" content="Your saved Superbug Race experiments.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://superbug-race.netlify.app/lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Superbug Race">
+  <meta property="og:title" content="Lab notebook | Superbug Race">
+  <meta property="og:description" content="Your saved Superbug Race experiments.">
+  <meta property="og:url" content="https://superbug-race.netlify.app/lab.html">
+  <meta property="og:image" content="https://superbug-race.netlify.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Superbug Race: see evolution, then outsmart it.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lab notebook | Superbug Race">
+  <meta name="twitter:description" content="Your saved Superbug Race experiments.">
+  <meta name="twitter:image" content="https://superbug-race.netlify.app/og-image.png">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/config.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+  <script src="/js/common.js" defer></script>
+  <script src="/js/lab.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Superbug<span>Race</span></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/simulate.html">Simulator</a><a href="/science.html">Science &amp; validation</a><a href="/lab.html" aria-current="page">Lab notebook</a><a href="/login.html" id="nav-auth" class="btn-small">Sign in</a></nav>
+  </header>
+  <main id="main">
+
+    <p class="eyebrow">Lab notebook</p>
+    <h1>Your experiments</h1>
+
+    <div id="signed-out" hidden>
+      <p class="lead">Sign in to save simulator runs, record your hypotheses and compare treatment strategies side by side.</p>
+      <div class="btn-row"><a class="btn primary" href="/login.html">Sign in or create an account</a><a class="btn" href="/simulate.html">Open the simulator</a></div>
+    </div>
+
+    <div id="signed-in" hidden>
+      <p class="muted">Signed in as <strong id="who"></strong>. Runs are private to your account.</p>
+      <p class="notice" id="lab-msg" role="status" aria-live="polite" hidden></p>
+
+      <section class="chart-wrap" aria-label="Comparison">
+        <h2 class="small muted">Time for resistance to reach the centre (shorter means resistance won faster)</h2>
+        <canvas id="compare" width="800" height="240" aria-label="Bar chart comparing saved experiments."></canvas>
+      </section>
+
+      <div class="table-wrap"><table>
+        <thead><tr><th>Saved</th><th>Scenario</th><th>Settings</th><th>Hypothesis</th><th>Result</th><th></th></tr></thead>
+        <tbody id="exp-rows"></tbody>
+      </table></div>
+      <p class="muted" id="empty" hidden>No experiments yet. <a href="/simulate.html">Run one in the simulator</a> and press "Save to lab notebook".</p>
+
+      <section class="panel" id="account">
+        <h2>Account</h2>
+        <div class="btn-row">
+          <button type="button" class="btn" id="sign-out">Sign out</button>
+          <button type="button" class="btn danger" id="delete-account">Delete my account and data</button>
+        </div>
+        <p class="small muted">Deleting removes your login and every saved experiment straight away. It cannot be undone.</p>
+      </section>
+    </div>
+
+  </main>
+  <footer class="site-footer">
+    <span>Superbug Race &middot; an educational model built for BioDiscovery 2026. Not medical advice.</span>
+    <nav aria-label="Footer"><a href="/science.html#sources">Sources</a><a href="/science.html#limitations">Limitations</a><a href="/privacy.html">Privacy</a></nav>
+  </footer>
+</body>
+</html>

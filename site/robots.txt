@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /lab.html
+
+Sitemap: https://superbug-race.netlify.app/sitemap.xml
